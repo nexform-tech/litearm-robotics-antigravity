@@ -49,7 +49,9 @@ jobs:
           cache: pip
 
       - name: Install
-        run: pip install numpy scipy opencv-python-headless PyYAML pytest
+        run: |
+          pip install numpy scipy opencv-python-headless PyYAML pytest \
+            "mujoco==4.0.1"
 
       - name: Compile
         run: |

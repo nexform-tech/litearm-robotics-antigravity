@@ -9,6 +9,12 @@
 - [安装与验证](setup.zh-CN.md)：安装并验证脚手架。
 - [架构](architecture.zh-CN.md)：组件、proposal 边界与实时回路。
 
+## 分拣发布
+
+- [分拣示例](../examples/sorting/README.zh-CN.md)：共用的感知与控制代码、仿真和真机入口。
+- [单机部署](../deploy/local/README.zh-CN.md)：一台 CUDA 工作站运行全部四个服务。
+- [Jetson Thor 部署](../deploy/jetson-thor/README.zh-CN.md)：D405 与模型的分机部署。
+
 ## 任务
 
 - 新增感知模块：实现场景查询接口并注册到回路（计划中）。

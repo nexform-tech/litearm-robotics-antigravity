@@ -1,0 +1,22 @@
+{
+  "camera_model": "RealSense D405",
+  "camera_serial": "REPLACE_WITH_YOUR_D405_SERIAL",
+  "firmware_version": "REPLACE_WITH_FIRMWARE_VERSION",
+  "usb_type": "3.2",
+  "image_width": 1280,
+  "image_height": 720,
+  "fps": 30,
+  "depth_scale": 0.0001,
+  "K": [
+    [656.5455322265625, 0.0, 628.7781372070312],
+    [0.0, 654.9239501953125, 361.0375671386719],
+    [0.0, 0.0, 1.0]
+  ],
+  "dist_coeffs": [-0.050248537212610245, 0.060200490057468414, -0.00035040374496020377, -0.00012949627125635743, -0.02068926952779293],
+  "distortion_model": "inverse_brown_conrady",
+  "stereo_baseline_mm": 18.1,
+  "visual_preset": "Default",
+  "enable_depth_filters": true,
+  "configured_at": "REPLACE_WITH_UTC_TIMESTAMP",
+  "note": "Example only. Copy to camera_config.json, then run configure_camera.py to replace the intrinsics with your D405 unit."
+}

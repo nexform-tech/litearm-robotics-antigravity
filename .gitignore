@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.venv-services/
 venv/
 .env
 .pytest_cache/
@@ -9,3 +10,20 @@ dist/
 build/
 *.egg-info/
 logs/
+
+# Run outputs, service logs and recorded sessions stay local.
+outputs/
+recordings/
+
+# Measured calibration stays with the workstation, not in Git.
+examples/sorting/hardware_config/d405/camera_config.json
+examples/sorting/hardware_config/d405/calib_extrinsics.json
+examples/sorting/hardware_config/d405/calib_extrinsics.json.bak_*
+examples/sorting/hardware_config/d405/calib_pixels.json
+examples/sorting/hardware_config/d405/calib_touches.json
+examples/sorting/hardware_config/d405/mount_plane.json
+examples/sorting/hardware_config/d405/place_pose.json
+examples/sorting/hardware_config/d405/robot_home.json
+
+# MuJoCo writes this in the working directory.
+MUJOCO_LOG.TXT

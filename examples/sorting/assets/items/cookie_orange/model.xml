@@ -1,0 +1,36 @@
+<mujoco model="cookie_orange">
+  <compiler angle="radian" meshdir="meshes" texturedir="textures" autolimits="true"/>
+  <default>
+    <default class="visual">
+      <geom group="2" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="collision">
+      <geom group="3" contype="1" conaffinity="1" condim="6" friction="1.2 0.03 0.012" solref="0.004 1.0" solimp="0.95 0.99 0.001 0.5 2.0"/>
+    </default>
+  </default>
+  <asset>
+    <mesh name="body_vis" file="body_vis.obj"/>
+    <mesh name="label_vis" file="label_vis.obj"/>
+    <mesh name="col_mesh" file="col.obj" maxhullvert="64"/>
+    <texture name="tex_cookie_orange_body_basecolor" type="2d" file="body_basecolor.png" colorspace="sRGB"/>
+    <texture name="tex_cookie_orange_label_basecolor" type="2d" file="label_basecolor.png" colorspace="sRGB"/>
+    <texture name="tex_cookie_orange_normal" type="2d" file="normal.png" colorspace="linear"/>
+    <texture name="tex_cookie_orange_roughness" type="2d" file="roughness.png" colorspace="linear"/>
+    <material name="mat_body" specular="0.50" shininess="0.42" roughness="0.38" metallic="0.20">
+      <layer texture="tex_cookie_orange_body_basecolor" role="rgb"/>
+      <layer texture="tex_cookie_orange_normal" role="normal"/>
+      <layer texture="tex_cookie_orange_roughness" role="roughness"/>
+    </material>
+    <material name="mat_label" specular="0.06" shininess="0.08" roughness="0.86">
+      <layer texture="tex_cookie_orange_label_basecolor" role="rgb"/>
+    </material>
+  </asset>
+  <worldbody>
+    <body name="cookie_orange" pos="0 0 0" quat="1 0 0 0">
+      <geom name="body_vis_geom" class="visual" type="mesh" mesh="body_vis" material="mat_body"/>
+      <geom name="label_vis_geom" class="visual" type="mesh" mesh="label_vis" material="mat_label"/>
+      <geom name="cookie_orange_col_0" class="collision" type="mesh" mesh="col_mesh" mass="0.055000" rgba="0.25 0.78 0.45 0.45"/>
+      <site name="cookie_orange_front_label_site" type="box" pos="0 0 0.014000" size="0.027520 0.021120 0.001" group="4" rgba="0.1 0.85 0.9 0.35"/>
+    </body>
+  </worldbody>
+</mujoco>

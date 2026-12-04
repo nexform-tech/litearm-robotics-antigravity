@@ -1,0 +1,7 @@
+{
+  "note": "Example only. Drag the arm to the drop point and record it with calibrate_handeye_live.py --record-env.",
+  "tool_pose": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "flange_pose": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "tcp_offset_m": 0.160835,
+  "q_rad": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+}

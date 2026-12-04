@@ -1,0 +1,7 @@
+{
+  "note": "Example only. Record the camera-mount face with calibrate_handeye_live.py --record-env. normal points to the allowed side.",
+  "normal": [0.0, -1.0, 0.0],
+  "point": [0.0, 0.5, 0.0],
+  "touched_points": [],
+  "home_distance_m": 0.0
+}

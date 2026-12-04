@@ -61,7 +61,9 @@ SAM 3 segments items, Qwen recognizes each item and selects a sorting box, and
 GraspGen produces the grasp pose. LiteArm SE and LiteGrip execute the pick and
 place.
 
-[Watch the real-machine demo](docs/media/litearm_sorting_demo.mp4)
+[Watch / download MP4 (with audio)](docs/media/litearm_sorting_demo.mp4)
+
+<img src="docs/media/litearm_sorting_demo.webp" alt="Real-machine sorting demo" width="360">
 
 ### MuJoCo conveyor sorting with labels facing up
 
@@ -69,7 +71,9 @@ A conveyor and sorting area are built in MuJoCo. Items whose label faces up are
 recognized and sorted directly. Items whose label faces down are flipped,
 inspected again, and then placed in the matching sorting area.
 
-[Watch the simulation demo](docs/media/sim_conveyor_sorting.mp4)
+[Watch / download MP4](docs/media/sim_conveyor_sorting.mp4)
+
+<img src="docs/media/sim_conveyor_sorting.webp" alt="Simulation conveyor sorting demo" width="720">
 
 The real-machine video was recorded on the Jetson Thor split deployment, not on
 the default single-machine workstation. The simulation video is H.264; the

@@ -51,14 +51,18 @@ CLI 保留 `--sam3-url`、`--camera-url`、`--qwen-url` 和 `--graspgen-url`，�
 SAM 3 分割物品，Qwen 识别物品并选择分拣箱，GraspGen 生成抓取位姿。
 LiteArm SE + LiteGrip 完成抓取和投放。
 
-[观看真机演示](docs/media/litearm_sorting_demo.mp4)
+[查看 / 下载 MP4 原视频（含音频）](docs/media/litearm_sorting_demo.mp4)
+
+<img src="docs/media/litearm_sorting_demo.webp" alt="真机桌面物品分拣演示" width="360">
 
 ### MuJoCo 传送带标签朝上分拣
 
 在 MuJoCo 中搭建传送带和分拣区。标签朝上的物品直接识别分拣，
 标签朝下的物品先翻面，再重新识别并放入对应分拣区。
 
-[观看仿真演示](docs/media/sim_conveyor_sorting.mp4)
+[查看 / 下载 MP4 原视频](docs/media/sim_conveyor_sorting.mp4)
+
+<img src="docs/media/sim_conveyor_sorting.webp" alt="MuJoCo 传送带分拣仿真演示" width="720">
 
 真机视频录自 Jetson Thor 分机环境，不是在默认单机工作站上录制的。仿真视频为 H.264；
 真机副本由 HEVC 转为 H.264，并保留音频轨。

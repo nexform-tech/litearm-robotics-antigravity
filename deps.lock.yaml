@@ -1,0 +1,138 @@
+# Release-level dependency lock for litearm-robotics-antigravity.
+# The installable pins live in examples/sorting/requirements.txt; this file
+# records the snapshots, service images and model revisions used for the
+# published reference run. Model weights are not redistributed here.
+schema: 1
+updated: "2026-12-03"
+python: ">=3.10"
+
+upstream:
+  robotics_antigravity_plugin:
+    repository: "https://github.com/google-deepmind/robotics-antigravity-plugin"
+    commit: "0f640d8622c5d6335f068927d68a25958d0dda9a"
+    version: "0.1.13"
+    license: "Apache-2.0"
+    path: "third_party/robotics-antigravity-plugin"
+  litearm_python:
+    repository: "https://github.com/nexform-tech/litearm-python"
+    commit: "5643e477db6dd74c3283bb92cdad8b62ec627f02"
+    version: "2.1.0"
+    license: "Apache-2.0"
+    path: "sdk/litearm-python"
+  litegrip_python:
+    repository: "https://github.com/nexform-tech/litegrip-python"
+    commit: "6b5fdce2d572d673f0a11d8394ba515b9e137b35"
+    version: "git-tag"
+    license: "Apache-2.0"
+    path: "sdk/litegrip-python"
+
+example_python:
+  file: "examples/sorting/requirements.txt"
+  pins:
+    mujoco: "4.0.1"
+    numpy: ">=2.2.6,<3"
+    opencv-python-headless: "5.1.0.95"
+    pillow: "13.0.0"
+    PyYAML: "6.0.3"
+    scipy: "1.18.1"
+    trimesh: "5.2.1"
+    imageio: "2.38.2"
+    imageio-ffmpeg: "0.8.1"
+    pytest: ">=8.0"
+  asset_build:
+    tool: "uv run --with usd-core"
+    usd-core: "not pinned; install at build time"
+
+services:
+  camera:
+    source: "examples/sorting/services/camera/camera_server.py"
+    port: 8766
+    packages:
+      pyrealsense2: "2.59.2.11152"
+      opencv-python-headless: "5.1.0.95"
+      numpy: ">=2.2.6,<3"
+      starlette: ">=0.37"
+      uvicorn: ">=0.32"
+  sam3:
+    source: "examples/sorting/services/sam3/server.py"
+    port: 8765
+    checkpoint: "sam3.pt"
+    env:
+      SAM3_ENABLE_CAMERA: "0"
+    packages:
+      torch: "NGC PyTorch container or distribution build"
+      sam3: "upstream facebookresearch/sam3"
+      opencv-python-headless: "5.1.0.95"
+      pillow: "13.0.0"
+      numpy: ">=2.2.6,<3"
+      pydantic: ">=2.7"
+      starlette: ">=0.37"
+      uvicorn: ">=0.32"
+  qwen:
+    source: "examples/sorting/services/qwen"
+    port: 8767
+    image: "nvcr.io/nvidia/pytorch:26.05-py3"
+    model: "Qwen/Qwen3.5-9B"
+    dtype: "bfloat16"
+    packages:
+      transformers: ">=4.57.0"
+      accelerate: ">=1.0.0"
+      qwen-vl-utils: ">=0.0.10"
+      fastapi: ">=0.115.0"
+      uvicorn: ">=0.32.0"
+  graspgen:
+    source: "examples/sorting/services/graspgen"
+    port: 8768
+    image: "nvcr.io/nvidia/pytorch:26.05-py3"
+    repository: "https://github.com/NVlabs/GraspGen"
+    config: "graspgen_franka_panda.yml"
+    gripper: "franka_panda"
+    packages:
+      omegaconf: ">=2.3.0"
+      hydra-core: ">=1.3.2"
+      trimesh: ">=4.4.0"
+      diffusers: ">=0.25.0"
+      timm: ">=1.0.15"
+      tensordict: ">=0.5.0"
+      fastapi: ">=0.115.0"
+      uvicorn: ">=0.32.0"
+
+assets:
+  litearm:
+    path: "examples/sorting/assets/litearm"
+    checksums: "examples/sorting/assets/litearm/SHA256SUMS"
+    provenance: "examples/sorting/assets/litearm/PROVENANCE.json"
+    license: "Project asset bundle; upstream mesh hashes recorded in PROVENANCE.json"
+  items:
+    path: "examples/sorting/assets/items"
+    source: "examples/sorting/third_party/assets_simready"
+    license: "CC-BY-4.0 (derived from NVIDIA SimReady packages)"
+  simready:
+    path: "examples/sorting/third_party/assets_simready"
+    checksums: "examples/sorting/third_party/assets_simready/SHA256SUMS"
+    license: "CC-BY-4.0"
+  real_textures:
+    path: "examples/sorting/assets/real"
+    sources: "examples/sorting/assets/real/SOURCES.md"
+    license: "CC0-1.0"
+
+models:
+  sam3:
+    checkpoint: "sam3.pt"
+    access: "Request access at https://github.com/facebookresearch/sam3"
+    redistributed: false
+  qwen35_vl:
+    id: "Qwen/Qwen3.5-9B"
+    dtype: "bfloat16"
+    redistributed: false
+  graspgen:
+    id: "NVlabs/GraspGen franka_panda"
+    redistributed: false
+
+reference_measurements:
+  real_machine_run: "Jetson Thor split deployment"
+  d405_firmware: "5.15.1.55"
+  d405_stream: "1280x720@30, USB 3.2, depth_scale 1e-4 m"
+  qwen35_vl: "17956 MiB allocated, 18364 MiB reserved"
+  graspgen: "466.4 MiB allocated"
+  workstation_driver: "580.178.04 (measurement workstation, not the Thor run)"
